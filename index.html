@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric爸的小苗圃</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面參考「方方老師 教育AI工具箱」：左側分類選單、上方搜尋列、毛玻璃卡片、多版本按鈕、愛心收藏 */
+:root{color-scheme:light;
+--bg:#f2f8f0;--ink:#1d3326;--mute:#567263;--brown:#2f7d4f;--brown-ink:#fff;
+--glass:rgba(255,255,255,.6);--glass2:rgba(255,255,255,.42);--line:rgba(47,125,79,.16);
+--shadow:0 8px 32px rgba(20,60,35,.08);--leaf:#2f7d4f;
+--blob1:rgba(186,224,180,.6);--blob2:rgba(214,238,196,.55);--blob3:rgba(168,214,192,.5);
+--pill-hi:rgba(255,255,255,.85);--pill-lo:rgba(20,60,35,.1)}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#0f1a13;--ink:#e4f2e7;--mute:#9fbfaa;--brown:#6cc58f;--brown-ink:#0f1a13;
+--glass:rgba(22,38,28,.62);--glass2:rgba(22,38,28,.45);--line:rgba(108,197,143,.2);
+--shadow:0 8px 32px rgba(0,0,0,.35);--leaf:#6cc58f;
+--blob1:rgba(40,96,58,.4);--blob2:rgba(30,76,62,.35);--blob3:rgba(56,104,62,.3);
+--pill-hi:rgba(255,255,255,.12);--pill-lo:rgba(0,0,0,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:15px/1.65 "Noto Sans TC",system-ui,sans-serif;min-height:100vh;
+background:radial-gradient(60% 50% at 8% 0%,var(--blob1),transparent 70%),radial-gradient(45% 45% at 100% 25%,var(--blob2),transparent 70%),radial-gradient(60% 55% at 45% 105%,var(--blob3),transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2,h3{margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+:focus-visible{outline:3px solid #e0b25a;outline-offset:2px}
+
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;padding:20px;max-width:1440px;margin:0 auto;align-items:start}
+.app.hide-nav{grid-template-columns:minmax(0,1fr)}
+.app.hide-nav aside{display:none}
+
+/* 側欄 */
+aside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding:16px 12px;display:flex;flex-direction:column}
+.side-t{font-size:12px;color:var(--mute);padding:4px 12px 8px;letter-spacing:.05em}
+.grp{font-size:12px;color:var(--mute);padding:14px 12px 6px;letter-spacing:.05em}
+.nv{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border-radius:12px;border:0;background:none;text-decoration:none;font-size:15px;cursor:pointer;text-align:left}
+.nv:hover{background:var(--glass2)}
+.nv small{margin-left:auto;font-size:12px;color:var(--mute)}
+.nv[aria-current=page]{background:var(--brown);color:var(--brown-ink);box-shadow:0 4px 12px rgba(20,60,35,.18)}
+.nv[aria-current=page] small{color:inherit;opacity:.8}
+.side-f{margin-top:auto;padding:18px 12px 4px;text-align:center;font-size:12px;color:var(--mute);line-height:1.5}
+
+/* 上方列 */
+.top{position:sticky;top:20px;z-index:4;display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:22px}
+.ib{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:0;background:none;cursor:pointer;flex:none}
+.ib:hover{background:var(--glass2)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap;text-decoration:none}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(160deg,#e7f3e1,#bfdcb8);display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12);flex:none}
+.av svg{width:22px;height:22px}
+.search{flex:1;display:flex;align-items:center;gap:8px;max-width:440px;margin:0 auto;height:40px;padding:0 14px;border-radius:999px;background:var(--glass2);border:1px solid var(--line)}
+.search input{flex:1;border:0;background:none;outline:none;font:inherit;color:inherit;height:100%}
+.search input::placeholder{color:var(--mute)}
+.search:focus-within{outline:3px solid #e0b25a;outline-offset:1px}
+.favbtn{display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap}
+.favbtn b{background:var(--brown);color:var(--brown-ink);border-radius:999px;font-size:12px;padding:0 7px;line-height:20px}
+
+/* 標題區 */
+.vh{display:flex;align-items:center;gap:12px;margin:0 4px 6px}
+.vh .ci{width:38px;height:38px}
+.vh h2{font-size:24px}
+.vd{color:var(--mute);margin:0 4px 20px}
+.sec{margin:30px 4px 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h3{font-size:19px}
+.sec span{color:var(--mute);font-size:14px}
+.gh{margin:36px 4px 0;font-size:13px;color:var(--mute);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:8px}
+.vd+.gh{margin-top:8px}
+
+/* 卡片 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
+.card{padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.12)}
+.ch{display:flex;align-items:center;gap:12px}
+.ci{width:40px;height:40px;border-radius:11px;background:var(--brown);color:var(--brown-ink);display:grid;place-items:center;flex:none}
+.ch h3{font-size:17px;line-height:1.35;flex:1}
+.heart{width:36px;height:36px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--mute);flex:none}
+.heart:hover{background:var(--glass2);color:#c0504d}
+.heart[aria-pressed=true]{color:#c0504d}
+.heart[aria-pressed=true] svg{fill:currentColor}
+.chip{align-self:flex-start;font-size:12px;color:var(--brown);border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--glass2)}
+.card p{margin:0;color:var(--mute);font-size:14.5px;flex:1}
+.pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:4px}
+.pill{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:4px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;
+background:linear-gradient(-75deg,rgba(0,0,0,.02),rgba(0,0,0,.05),rgba(0,0,0,.02));
+box-shadow:inset 0 2px 2px var(--pill-hi),inset 0 -2px 2px var(--pill-lo),0 4px 4px -2px rgba(0,0,0,.08);backdrop-filter:blur(4px);transition:background .2s,color .2s}
+.pill:hover{background:var(--brown);color:var(--brown-ink)}
+.pill.off{box-shadow:none;background:none;border:1.5px dashed var(--line);color:var(--mute);font-weight:400;cursor:not-allowed}
+.pill.off:hover{background:none;color:var(--mute)}
+.sep{border:0;border-top:1px solid var(--line);margin:12px 8px}
+
+/* 關於我 */
+.hero{padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center}
+.hero .big{width:clamp(96px,14vw,140px);height:clamp(96px,14vw,140px);border-radius:50%;background:linear-gradient(160deg,#e7f3e1,#a9d2a2);display:grid;place-items:center;border:4px solid #fff;box-shadow:var(--shadow)}
+.hero .big svg{width:60%;height:60%}
+.hero h2{font-size:clamp(24px,3.2vw,32px);line-height:1.25;margin-bottom:8px}
+.hero p{margin:0;color:var(--mute);max-width:40em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font-size:13px;border:1px solid var(--line);background:var(--glass2);border-radius:999px;padding:3px 12px;color:var(--brown)}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.box{padding:20px}
+.box h3{font-size:17px;margin:12px 0 6px}
+.box p{margin:0;color:var(--mute);font-size:14.5px}
+
+.empty{padding:36px 24px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+
+.notice{margin-top:36px;padding:16px 20px;font-size:14px;color:var(--mute)}
+.notice p{margin:4px 0}
+.notice b{color:var(--ink)}
+
+.scrim{display:none}
+/* 瀏覽次數與成長樹 */
+.vw{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin-top:-2px}
+.vw svg.i{width:15px;height:15px}
+.vw .st{margin-left:auto;color:var(--brown);font-weight:500}
+.side-stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 4px 0}
+.side-stat div{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+.side-stat b{display:block;font-size:18px;color:var(--brown);font-variant-numeric:tabular-nums}
+.side-stat span{font-size:11.5px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{padding:16px 18px}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.2;color:var(--brown);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi small{font-size:12.5px;color:var(--mute)}
+.treebox{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.treefig{position:relative;padding:10px;min-height:340px;overflow:hidden}
+.treefig svg{display:block;width:100%;height:100%;min-height:320px}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.1s cubic-bezier(.2,.8,.3,1.1) both}
+@keyframes grow{from{transform:scale(.2);opacity:0}}
+.legend{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.legend h3{font-size:17px}
+.lg{display:flex;align-items:center;gap:10px;font-size:14.5px}
+.lg i{width:14px;height:14px;border-radius:50%;flex:none}
+.lg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.lg em{font-style:normal;color:var(--mute);font-size:12.5px;width:4.5em;text-align:right}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px;text-align:center;font-size:12px;color:var(--mute)}
+.stages svg{width:100%;max-width:52px;height:auto;display:block;margin:0 auto}
+.stages b{display:block;color:var(--ink);font-weight:500;font-size:12.5px}
+.rank{display:flex;flex-direction:column;gap:10px}
+.rk{display:grid;grid-template-columns:28px 56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px}
+.rk .no{font-weight:700;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
+.rk svg.pl{width:56px;height:56px}
+.rk h4{margin:0;font-size:15.5px;line-height:1.35}
+.rk .meta{font-size:12.5px;color:var(--mute)}
+.bar{height:8px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);overflow:hidden;margin:6px 0 3px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8fd19e,var(--brown));border-radius:99px}
+.rk .n{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.rk .n b{display:block;font-size:20px;color:var(--brown);font-variant-numeric:tabular-nums}
+.warn{padding:12px 16px;margin-bottom:16px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.treebox{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rk{grid-template-columns:44px minmax(0,1fr) auto;padding:12px}.rk .no{display:none}.rk svg.pl{width:44px;height:44px}.stages{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}}
+@media(prefers-reduced-motion:reduce){.grow{animation:none}}
+@media(max-width:900px){
+ .app,.app.hide-nav{grid-template-columns:minmax(0,1fr);padding:12px}
+ aside,.app.hide-nav aside{display:flex;position:fixed;z-index:20;top:12px;left:12px;bottom:12px;max-height:none;width:min(280px,82vw);transform:translateX(-115%);transition:transform .25s;background:var(--bg)}
+ body.nav-open aside{transform:none}
+ body.nav-open .scrim{display:block;position:fixed;inset:0;z-index:15;background:rgba(12,30,18,.35)}
+ .top{top:12px;flex-wrap:wrap}
+ .search{order:5;flex-basis:100%;max-width:none}
+ .brand span.t{font-size:15px}
+ .boxes{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero .big{margin:0 auto}.tags{justify-content:center}.favbtn .tx{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="glass" id="side" aria-label="分類選單">
+    <div class="side-t">瀏覽選單</div>
+    <nav id="nav"></nav>
+    <div class="side-stat" id="sideStat"></div>
+    <div class="side-f">© Eric爸<br>小苗圃・持續種下新苗 🌱</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <div class="top glass">
+      <button class="ib" id="menuBtn" type="button" aria-label="開關分類選單" aria-controls="side"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="brand" href="#featured"><span class="av" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V11" stroke="#3f7a4c" stroke-width="2" stroke-linecap="round"/><path d="M12 12C12 6 7 4 3 5c0 5 4 8 9 7z" fill="#4f8a5b"/><path d="M12 10c0-4 4-6 8-5 0 4-3 6-8 5z" fill="#6fb07b"/></svg></span><span class="t">Eric爸的小苗圃</span></a>
+      <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="搜尋作品、工具或關鍵字…" aria-label="搜尋"></label>
+      <button class="favbtn" id="favTop" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.6 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.4 0 5.4 3.3 4 6.4C19 15.6 12 20 12 20z"/></svg><span class="tx">我的收藏</span><b id="favN">0</b></button>
+      <button class="ib" id="themeBtn" type="button" aria-label="切換深淺色"><svg class="i" viewBox="0 0 24 24" id="themeIco"></svg></button>
+    </div>
+    <div id="view"></div>
+    <div class="notice glass">
+      <p><b>網站說明：</b>收錄 Eric爸 做過的教學網頁、懶人包與日常小工具，持續更新中。</p>
+      <p><b>收藏功能：</b>點卡片右上角的愛心即可加入「我的收藏」，紀錄保存在這台裝置的瀏覽器中。</p>
+      <p><b>瀏覽統計：</b>每位訪客的瀏覽器只計一次來站人數；按下卡片上的開啟按鈕，該項目就會累計一次點擊，並在「成長樹圖」中長大。</p>
+    </div>
+  </main>
+</div>
+
+<script>
+{
+const U='https://claude.ai/artifact/';
+const P={
+ star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
+ heart:'M12 20s-7-4.4-9-8.6C1.6 8.3 3.6 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.4 0 5.4 3.3 4 6.4C19 15.6 12 20 12 20z',
+ user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4.5-6 8-6s7 2 8 6',
+ intro:'M6 6h12v12H6zM10 10h4v4h-4zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3',
+ course:'M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13M8 7h7',
+ school:'M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6',
+ life:'M12 21V11M12 12C12 6 7 4 3 5c0 5 4 8 9 7zM12 10c0-4 4-6 8-5 0 4-3 6-8 5z',
+ class:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+ admin:'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3',
+ daily:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+ tree:'M12 22v-7M12 15c-4.4 0-7.5-2.6-7.5-6.2a7.5 7.5 0 0 1 15 0c0 3.6-3.1 6.2-7.5 6.2zM9 22h6',
+ eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+ all:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+ search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+ moon:'M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z',
+ sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'
+};
+const svg=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+
+const groups=[['works','網頁作品'],['tools','常用小工具']];
+const cats=[
+ {k:'intro',g:'works',t:'AI 與程式入門',d:'給老師與學生的 AI、Vibe Coding 與開發工具入門站'},
+ {k:'course',g:'works',t:'課程與學習',d:'學習遊戲、課程地圖與備課整理'},
+ {k:'school',g:'works',t:'校務懶人包',d:'新手教師、行政人員的上手指南與心理支持'},
+ {k:'life',g:'works',t:'生活與遊戲',d:'旅遊規劃、收藏紀錄與小遊戲'},
+ {k:'daily',g:'tools',t:'日常效率',d:'個人工作整理與文字處理'}
+];
+const items=[
+ {id:'ai-new',c:'intro',t:'AI 新手入門站',d:'一般版、教師版、學生版同頁切換，含提示詞、Agent 模擬器與小測驗。',l:[['開啟網頁','9nYcExAVXGadf82H5NsfbB']],f:1},
+ {id:'ai-lit',c:'intro',t:'AI 素養入門站',d:'AI 倫理、深偽辨識與 AI 素養入門，三種版本同頁切換。',l:[['開啟網頁','DU9fQoSCWqMjGNpodVUJFw']],f:1},
+ {id:'vibe',c:'intro',t:'Vibe Coding 入門',d:'給新手的圖解入門：運作循環、工具地圖、提示詞技巧與風險。',l:[['開啟網頁','5NcmcGcKnR7QB2RPr2erMW']],f:1},
+ {id:'cc',c:'intro',t:'認識 Claude Code 與 Codex',d:'兩種 AI 程式助手的新手介紹與比較。',l:[['開啟網頁','HmvPeFFEYou7S3PA6YT7UU']]},
+ {id:'vsc',c:'intro',t:'VS Code 新手入門',d:'從安裝到常用功能的入門導覽。',l:[['開啟網頁','JozXBbf9qJtJV31JaCYHzT']]},
+ {id:'anti',c:'intro',t:'Google Antigravity 新手入門',d:'認識 Google 的 AI 開發環境。',l:[['開啟網頁','9yfYJi5z9oF9H1AkHx2Wj6']]},
+ {id:'godot',c:'intro',t:'Godot 新手入門',d:'免費開源遊戲引擎的入門導覽：介面圖解、節點與場景、GDScript 範例、影片教學與重點摘要。',l:[['開啟網頁','VBn3LTdoyj3FXscCbv6oo1']]},
+ {id:'github',c:'intro',t:'GitHub 新手入門',d:'認識版本控制與 GitHub 的基本操作，附影片教學與重點摘要。',l:[['開啟網頁','XDnHquczZPCPnz8jdSFHhU']]},
+ {id:'esp',c:'intro',t:'ESP8266 新手入門',d:'物聯網開發板 ESP8266 的入門介紹，附影片教學與重點摘要。',l:[['開啟網頁','HPHUimikRHeQgHLhu4isuu']]},
+ {id:'concat',c:'intro',t:'Concat 剪輯新手入門',d:'影片剪輯軟體 Concat 的入門導覽，附影片教學與重點摘要。',l:[['開啟網頁','K6C9j8o4awG3y7nNMWJTRp']]},
+ {id:'ghp',c:'intro',t:'GitHub Pages 架站懶人包',d:'一步步把網頁放上 GitHub Pages。',l:[['開啟網頁','CCZtwH3nWMYWtGgzGs2q66']]},
+ {id:'g1',c:'course',t:'小一學習樂園',d:'給一年級孩子的學習遊戲網頁。',l:[['開始學習','U3rLNM8JLa5DTKVh5s64sS']]},
+ {id:'write',c:'course',t:'寫作課程地圖',d:'把寫作教學整理成一張課程地圖。',l:[['開啟網頁','8vBo2Dq1SeS1yvPQ3SpinU']]},
+ {id:'prep',c:'course',t:'備課技能樹',d:'以技能樹方式整理備課能力。',l:[['開啟網頁','3j6qdkNbbMuwSZvNUpEGgL']]},
+ {id:'teach',c:'course',t:'教學法參考手冊',d:'臺灣學校與補習班教學法比較，對照新加坡、日本、芬蘭、美國、英國與認知科學，附課堂建議。',l:[['開啟網頁','LE9S9SSarc4cvCdcW9Au74']]},
+ {id:'newt',c:'school',t:'新手教師班級經營懶人包',d:'國小新手老師的班級經營重點整理。',l:[['開啟網頁','RTevhVjHxoDzXWHc9hMFvm']],f:1},
+ {id:'newa',c:'school',t:'新手行政人員業務懶人包',d:'學校行政新手的業務快速上手指南。',l:[['開啟網頁','KX9a2Kop24td1uTFLRrRRp']]},
+ {id:'satir',c:'school',t:'薩提爾心理支撐系統',d:'以薩提爾模式整理的心理支持頁面。',l:[['開啟網頁','Q4qfZ3XYftebYSckmpCzEP']]},
+ {id:'kansai',c:'life',t:'關西自由行',d:'八天行程規劃，搭配關西地區地鐵票價一覽。',l:[['八日行程','9QZXAG4jpuJp6MjZcvAEip'],['地鐵票價圖','TPMWmfPBt5kfCCfDCxvghe']]},
+ {id:'bg',c:'life',t:'我的桌遊收藏',d:'仿 BGG 分類的個人桌遊收藏紀錄。',l:[['開啟網頁','ASwaG2yRL6Spif9zZBfU5z']]},
+ {id:'surv',c:'life',t:'聖誕夜倖存者',d:'聖誕主題的類吸血鬼倖存者小遊戲，用 Canvas 製作。',l:[['開始遊戲','VoEtf5o3KNfYdXqvSFpXzG']]},
+ {id:'work',c:'daily',t:'工作面板（空白範本）',d:'待辦、行程、工具連結一頁看，可複製成自己的工作面板。',l:[['開啟範本','UWXxTrGsE98H8XNni8Er9k']],f:1},
+ {id:'smile',c:'daily',t:'微笑打卡',d:'仿「微笑todo」的每日習慣打卡：喝水以 c.c 記錄，閱讀與運動記下時間點。',l:[['開始打卡','8zmpEhKLxUmidnydFE1H9F']]},
+ {id:'ocr',c:'daily',t:'拍照轉文字',d:'圖片文字快速擷取。',l:[['開啟工具','9Hrx3UFRXyT6fKCb3qSpqx']]}
+];
+/* 連結開放狀態：PUB 已公開；其餘為即將開放 */
+const PUB=new Set(['VBn3LTdoyj3FXscCbv6oo1','XDnHquczZPCPnz8jdSFHhU','K6C9j8o4awG3y7nNMWJTRp','8zmpEhKLxUmidnydFE1H9F','VoEtf5o3KNfYdXqvSFpXzG','U3rLNM8JLa5DTKVh5s64sS','3j6qdkNbbMuwSZvNUpEGgL','Q4qfZ3XYftebYSckmpCzEP','TPMWmfPBt5kfCCfDCxvghe','ASwaG2yRL6Spif9zZBfU5z','UWXxTrGsE98H8XNni8Er9k','9Hrx3UFRXyT6fKCb3qSpqx','9nYcExAVXGadf82H5NsfbB','DU9fQoSCWqMjGNpodVUJFw','5NcmcGcKnR7QB2RPr2erMW','HmvPeFFEYou7S3PA6YT7UU','JozXBbf9qJtJV31JaCYHzT','9yfYJi5z9oF9H1AkHx2Wj6','CCZtwH3nWMYWtGgzGs2q66','8vBo2Dq1SeS1yvPQ3SpinU','RTevhVjHxoDzXWHc9hMFvm','KX9a2Kop24td1uTFLRrRRp','9QZXAG4jpuJp6MjZcvAEip','LE9S9SSarc4cvCdcW9Au74']);
+const pill=(lb,s,multi,id)=>PUB.has(s)?`<a class="pill" data-id="${id}" href="${U+s}" target="_blank" rel="noopener">${lb}</a>`:`<span class="pill off" aria-disabled="true">${multi?lb+'（即將開放）':'即將開放'}</span>`;
+const catOf=k=>cats.find(c=>c.k===k);
+const $=id=>document.getElementById(id);
+
+/* 收藏與主題（保存在瀏覽器，讀不到時改用暫存） */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs=store.get('sprout-favs',[]).filter(id=>items.some(i=>i.id===id));
+let theme=store.get('sprout-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const applyTheme=()=>{document.documentElement.dataset.theme=theme;$('themeIco').innerHTML=`<path d="${theme==='dark'?P.sun:P.moon}"/>`};
+applyTheme();
+$('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';store.set('sprout-theme',theme);applyTheme()};
+
+/* ===== 瀏覽統計（外部計數服務；要換服務只需改 CNT） ===== */
+const CNT={base:'https://countapi.mileshilliard.com/api/v1',prefix:'ericba_sprout_v1_'};
+const stats={ok:null,visitors:0,views:0,clicks:{}};
+const clk=id=>stats.clicks[id]||0;
+const fmt=n=>n.toLocaleString('zh-TW');
+const views=id=>stats.ok===false?'統計暫時無法連線':stats.ok===null?'統計讀取中…':`${fmt(clk(id))} 次瀏覽`;
+const api=(act,key)=>fetch(`${CNT.base}/${act}/${CNT.prefix}${key}`,{cache:'no-store'})
+ .then(r=>r.status===404?{value:'0'}:r.ok?r.json():Promise.reject(r.status)).then(j=>parseInt(j.value,10)||0);
+const STG=[{n:'種子',m:0},{n:'發芽',m:1},{n:'幼苗',m:5},{n:'小樹',m:15},{n:'大樹',m:40},{n:'開花結果',m:100}];
+const stageOf=c=>{let i=0;STG.forEach((g,k)=>{if(c>=g.m)i=k});return i};
+const CC=['#3f9a5f','#7cbf5a','#2f8f86','#b5c94a','#5aa8c9'];
+/* 各階段的植物圖示 */
+const plant=(st,cls)=>{
+ const soil='<ellipse cx="32" cy="56" rx="22" ry="5" fill="#a5805a"/><ellipse cx="32" cy="55" rx="20" ry="3.6" fill="#8a6a4a"/>';
+ const lf=(x,y,r,f,c)=>`<path d="M${x} ${y}c${-9*f} -1 ${-15*f} -7 ${-15*f} -15c${8*f} 0 ${14*f} 6 ${15*f} 15z" fill="${c||'#5fb878'}" transform="rotate(${r} ${x} ${y})"/>`;
+ let g='';
+ if(st===0)g='<ellipse cx="32" cy="51" rx="6" ry="4.2" fill="#9a7148"/><path d="M29 50c2-1.6 4-1.6 6 0" stroke="#c9a57c" stroke-width="1.4" fill="none"/>';
+ else if(st===1)g='<path d="M32 54V42" stroke="#3f9a5f" stroke-width="3" stroke-linecap="round"/>'+lf(32,44,0,.6,'#7fd39c')+lf(32,44,0,-.6,'#7fd39c');
+ else if(st===2)g='<path d="M32 54V26" stroke="#3f9a5f" stroke-width="3.2" stroke-linecap="round"/>'+lf(32,48,-10,.9)+lf(32,41,10,-.9)+lf(32,34,-6,.8)+lf(32,28,6,-.8);
+ else{const big=st>=4,r=big?17:12,cy=big?22:28;
+  g=`<path d="M32 54V${cy+6}" stroke="#7a5536" stroke-width="${big?6:4.5}" stroke-linecap="round"/>`
+  +`<circle cx="${32-r*.7}" cy="${cy+4}" r="${r*.72}" fill="#3f9a5f"/><circle cx="${32+r*.7}" cy="${cy+4}" r="${r*.72}" fill="#3f9a5f"/><circle cx="32" cy="${cy}" r="${r}" fill="#5fb878"/><circle cx="${32-r*.35}" cy="${cy-r*.35}" r="${r*.35}" fill="#8fd19e" opacity=".8"/>`;
+  if(st===5)g+=[[22,24,'#f28fa0'],[40,18,'#f2c94c'],[44,30,'#f28fa0'],[28,14,'#f2c94c'],[34,30,'#e8645a']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${c}" stroke="#fff" stroke-width="1"/>`).join('');}
+ return `<svg class="${cls||'pl'}" viewBox="0 0 64 64" aria-hidden="true">${soil}${g}</svg>`;
+};
+/* 全站成長樹：樹幹與樹冠隨總點擊數長大，每個分類是一團樹葉 */
+const bigTree=()=>{
+ const tot=items.reduce((a,i)=>a+clk(i.id),0);
+ const g=Math.min(1,Math.log10(1+tot)/3);
+ const W=400,H=330,base=300,cx=200;
+ let o=`<rect x="0" y="${base}" width="${W}" height="${H-base}" fill="#8fcf8a" opacity=".55"/><ellipse cx="${cx}" cy="${base+2}" rx="${70+60*g}" ry="10" fill="#7a5536" opacity=".25"/>`;
+ if(tot===0)return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="全站成長樹：目前還是種子">${o}<g class="grow"><ellipse cx="${cx}" cy="${base-8}" rx="16" ry="11" fill="#9a7148"/><path d="M${cx-8} ${base-10}c5-4 11-4 16 0" stroke="#c9a57c" stroke-width="3" fill="none"/></g></svg>`;
+ const th=50+150*g,top=base-th,tw=6+16*g;
+ const catT=cats.map(c=>items.filter(i=>i.c===c.k).reduce((a,i)=>a+clk(i.id),0));
+ const mx=Math.max(1,...catT),sp=34+80*g;
+ const pos=[[-1,.15],[1,.15],[-.6,-.75],[.6,-.75],[0,-1.15]];
+ o+=`<g class="grow"><path d="M${cx-tw/2} ${base}C${cx-tw/2} ${base-th*.5} ${cx-tw*.3} ${top+10} ${cx} ${top}C${cx+tw*.3} ${top+10} ${cx+tw/2} ${base-th*.5} ${cx+tw/2} ${base}z" fill="#7a5536"/>`;
+ const cl=cats.map((c,k)=>{const [px,py]=pos[k%pos.length];return {x:cx+px*sp,y:top+py*sp*.8,r:(14+40*g)*(.45+.55*Math.sqrt(catT[k]/mx)),col:CC[k%CC.length],c}});
+ o+=cl.map(b=>`<path d="M${cx} ${top+12}Q${(cx+b.x)/2} ${top+6} ${b.x} ${b.y+b.r*.4}" stroke="#7a5536" stroke-width="${2+5*g}" fill="none" stroke-linecap="round"/>`).join('');
+ o+=cl.map(b=>`<g><circle cx="${b.x-b.r*.55}" cy="${b.y+b.r*.25}" r="${b.r*.75}" fill="${b.col}" opacity=".9"/><circle cx="${b.x+b.r*.55}" cy="${b.y+b.r*.25}" r="${b.r*.75}" fill="${b.col}" opacity=".9"/><circle cx="${b.x}" cy="${b.y}" r="${b.r}" fill="${b.col}"/><circle cx="${b.x-b.r*.35}" cy="${b.y-b.r*.4}" r="${b.r*.32}" fill="#fff" opacity=".22"/></g>`).join('');
+ o+=cl.map(b=>items.filter(i=>i.c===b.c.k&&stageOf(clk(i.id))>=4).map((it,n)=>{const a=n*2.4+1,rr=b.r*.6;return `<circle cx="${(b.x+Math.cos(a)*rr).toFixed(1)}" cy="${(b.y+Math.sin(a)*rr).toFixed(1)}" r="${3+2*g}" fill="${stageOf(clk(it.id))>=5?'#e8645a':'#f2c94c'}" stroke="#fff" stroke-width="1.2"/>`}).join('')).join('');
+ const vy=Math.min(0,Math.min(...cl.map(b=>b.y-b.r*1.05))-8),vx=Math.min(0,Math.min(...cl.map(b=>b.x-b.r*1.35))-8),vw=W-2*vx;
+ return `<svg viewBox="${vx.toFixed(0)} ${vy.toFixed(0)} ${vw.toFixed(0)} ${(H-vy).toFixed(0)}" role="img" aria-label="全站成長樹"><rect x="${vx}" y="${base}" width="${vw}" height="${H-base}" fill="#8fcf8a" opacity=".55"/>${o}</g></svg>`;
+};
+const treeView=()=>{
+ const tot=items.reduce((a,i)=>a+clk(i.id),0);
+ const sst=stageOf(Math.floor(tot/10));
+ const catT=cats.map(c=>items.filter(i=>i.c===c.k).reduce((a,i)=>a+clk(i.id),0));
+ const ranked=[...items].sort((a,b)=>clk(b.id)-clk(a.id)||items.indexOf(a)-items.indexOf(b));
+ const v=x=>stats.ok?fmt(x):'—';
+ const warn=stats.ok===false?`<div class="warn glass">目前連不到統計服務，數字暫時無法顯示；網站放到 GitHub Pages 等一般網址後即可正常統計。</div>`:stats.ok===null?`<div class="warn glass">統計資料讀取中…</div>`:'';
+ return head('tree','成長樹圖','每個作品被點開一次，就幫它澆一次水：點擊越多，長得越快。')+warn+`
+<div class="kpis"><div class="kpi glass"><span>來站人數</span><b>${v(stats.visitors)}</b><small>每個瀏覽器計一次</small></div>
+<div class="kpi glass"><span>總瀏覽次數</span><b>${v(stats.views)}</b><small>每次進站計一次</small></div>
+<div class="kpi glass"><span>作品點擊總數</span><b>${v(tot)}</b><small>${items.length} 個項目合計</small></div>
+<div class="kpi glass"><span>全站成長階段</span><b>${stats.ok?STG[sst].n:'—'}</b><small>每 10 次點擊算 1 次澆水</small></div></div>
+<div class="treebox"><div class="treefig glass">${bigTree()}</div>
+<div class="legend glass"><h3>各分類的樹葉</h3>${cats.map((c,k)=>`<div class="lg"><i style="background:${CC[k%CC.length]}"></i><span>${c.t}</span><b>${v(catT[k])}</b><em>次點擊</em></div>`).join('')}
+<p class="vd" style="margin:6px 0 0;font-size:13px">樹葉越大，代表該分類被點得越多；作品長成「大樹」會結出黃色果實，「開花結果」則結出紅色果實。</p>
+<div class="stages">${STG.map((g,k)=>`<div>${plant(k,'sg')}<b>${g.n}</b>${k?g.m+' 次起':'0 次'}</div>`).join('')}</div></div></div>
+<div class="sec"><h3>作品成長排行</h3><span>依點擊次數排序，看看哪棵苗長得最快</span></div>
+<div class="rank">${ranked.map((it,n)=>{const c=clk(it.id),st=stageOf(c),nx=STG[st+1],pct=nx?Math.round((c-STG[st].m)/(nx.m-STG[st].m)*100):100;
+ return `<div class="rk glass"><span class="no">${n+1}</span>${plant(st)}<div><h4>${it.t}</h4><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${catOf(it.c).t}・${STG[st].n}${nx?`，再 ${nx.m-c} 次長成「${nx.n}」`:'，已經完全長大'}</div></div><div class="n"><b>${v(c)}</b>次點擊</div></div>`}).join('')}</div>`;
+};
+const sideStat=()=>{$('sideStat').innerHTML=`<div><b>${stats.ok?fmt(stats.visitors):'—'}</b><span>來站人數</span></div><div><b>${stats.ok?fmt(stats.views):'—'}</b><span>總瀏覽次數</span></div>`};
+const loadStats=async()=>{
+ const t=setTimeout(()=>{if(stats.ok===null){stats.ok=false;sideStat();if(!q)render()}},10000);
+ try{
+  let first=false;try{first=!localStorage.getItem('sprout-visited')}catch(e){}
+  let newView=true;try{newView=!sessionStorage.getItem('sprout-viewed')}catch(e){}
+  const [vis,vw,...cs]=await Promise.all([api(first?'hit':'get','visitors'),api(newView?'hit':'get','views'),...items.map(i=>api('get','c_'+i.id))]);
+  try{localStorage.setItem('sprout-visited','1')}catch(e){}
+  try{sessionStorage.setItem('sprout-viewed','1')}catch(e){}
+  stats.visitors=vis;stats.views=vw;items.forEach((i,k)=>stats.clicks[i.id]=cs[k]);stats.ok=true;
+ }catch(e){stats.ok=false}
+ clearTimeout(t);sideStat();if(!q)render();
+};
+/* 點開作品時累計一次 */
+document.addEventListener('click',e=>{const a=e.target.closest('a.pill[data-id]');if(!a)return;const id=a.dataset.id;
+ try{fetch(`${CNT.base}/hit/${CNT.prefix}c_${id}`,{keepalive:true,mode:'no-cors',cache:'no-store'})}catch(err){}
+ if(stats.ok){stats.clicks[id]=clk(id)+1;setTimeout(render,60)}});
+
+/* 側欄 */
+const nvLink=(h,ico,t,n)=>`<a class="nv" href="#${h}" data-h="${h}">${svg(ico)}<span>${t}</span>${n==null?'':`<small>${n}</small>`}</a>`;
+const buildNav=()=>{
+ $('nav').innerHTML=nvLink('fav','heart','我的收藏',favs.length)+nvLink('featured','star','精選推薦',items.filter(i=>i.f).length)+nvLink('tree','tree','成長樹圖')+nvLink('about','user','關於我')
+ +groups.map(([g,t])=>`<div class="grp">${t}</div>`+cats.filter(c=>c.g===g).map(c=>nvLink('c-'+c.k,c.k,c.t,items.filter(i=>i.c===c.k).length)).join('')).join('')
+ +`<hr class="sep">`+nvLink('all','all','全部項目',items.length);
+ $('favN').textContent=favs.length;
+ markNav();
+};
+const markNav=()=>document.querySelectorAll('.nv').forEach(a=>a.dataset.h===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+
+/* 卡片 */
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const card=(it,chip)=>{const on=favs.includes(it.id);return `<article class="card glass"><div class="ch"><span class="ci">${svg(it.c)}</span><h3>${it.t}</h3><button class="heart" type="button" data-fav="${it.id}" aria-pressed="${on}" aria-label="${on?'取消收藏':'加入收藏'}：${it.t}">${svg('heart')}</button></div>${chip?`<span class="chip">${catOf(it.c).t}</span>`:''}<div class="vw">${svg('eye')}<span>${views(it.id)}</span><span class="st">${stats.ok?STG[stageOf(clk(it.id))].n:''}</span></div><p>${it.d}</p><div class="pills">${it.l.map(([lb,s])=>pill(lb,s,it.l.length>1,it.id)).join('')}</div></article>`};
+const grid=(arr,chip)=>`<div class="grid">${arr.map(i=>card(i,chip)).join('')}</div>`;
+const head=(ico,t,d)=>`<div class="vh"><span class="ci">${svg(ico)}</span><h2>${t}</h2></div>${d?`<p class="vd">${d}</p>`:''}`;
+const catSections=g=>cats.filter(c=>c.g===g).map(c=>`<div class="sec"><h3>${c.t}</h3><span>${c.d}</span></div>`+grid(items.filter(i=>i.c===c.k))).join('');
+
+const about=()=>head('user','關於我','在教室、研究與程式之間，慢慢培養屬於自己的工具箱。')+`
+<section class="hero glass"><div class="big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V11" stroke="#3f7a4c" stroke-width="1.6" stroke-linecap="round"/><path d="M12 12C12 6 7 4 3 5c0 5 4 8 9 7z" fill="#4f8a5b"/><path d="M12 10c0-4 4-6 8-5 0 4-3 6-8 5z" fill="#6fb07b"/></svg></div>
+<div><h2>你好，我是 Eric爸</h2><p>國小資訊科技老師，也是一名正在寫論文的研究者。喜歡把教學現場的小麻煩，種成一個個簡單好用的網頁。</p>
+<div class="tags"><span>國小資訊教師</span><span>行動研究</span><span>AI 教學應用</span><span>網頁小工具</span></div></div></section>
+<div class="boxes">
+<div class="box glass"><span class="ci">${svg('class')}</span><h3>資訊科技老師</h3><p>在國小教資訊課，帶孩子用科技解決生活問題，也協助同事把 AI 與數位工具帶進課堂。</p></div>
+<div class="box glass"><span class="ci">${svg('course')}</span><h3>行動研究者</h3><p>以行動研究探討 Padlet 在資訊課同儕互學的運用，從課堂實踐中找答案。</p></div>
+<div class="box glass"><span class="ci">${svg('intro')}</span><h3>網頁小工具玩家</h3><p>用 AI 協作與 Vibe Coding 嘗試做網頁：從教學懶人包、班級工具，到旅遊與生活小品。</p></div>
+</div>`;
+
+/* 畫面切換 */
+let cur='featured',q='';
+const render=()=>{
+ const v=$('view');let html;
+ if(q){
+  const kw=q.toLowerCase();
+  const r=items.filter(i=>(i.t+i.d+catOf(i.c).t+i.l.map(x=>x[0]).join('')).toLowerCase().includes(kw));
+  html=head('search',`搜尋結果`,`「${esc(q)}」共找到 ${r.length} 項`)+(r.length?grid(r,1):`<div class="empty glass"><b>找不到相符的項目</b>換個關鍵字試試，例如「入門」、「懶人包」、「遊戲」。</div>`);
+ }else if(cur==='fav'){
+  const r=items.filter(i=>favs.includes(i.id));
+  html=head('heart','我的收藏','點卡片右上角的愛心，常用的作品就會集中在這裡。')+(r.length?grid(r,1):`<div class="empty glass"><b>還沒有收藏</b>到「精選推薦」或各分類，點卡片上的愛心即可加入。</div>`);
+ }else if(cur==='about'){html=about()}
+ else if(cur==='tree'){html=treeView()}
+ else if(cur==='all'){html=head('all','全部項目',`目前共 ${items.length} 項網頁作品與小工具。`)+groups.map(([g,t])=>`<div class="gh">${t}</div>`+catSections(g)).join('')}
+ else if(cur.startsWith('c-')&&catOf(cur.slice(2))){const c=catOf(cur.slice(2));html=head(c.k,c.t,c.d)+grid(items.filter(i=>i.c===c.k))}
+ else{cur='featured';html=head('star','精選推薦','第一次來？先從這幾個最常用的作品與工具開始。')+grid(items.filter(i=>i.f),1)}
+ v.innerHTML=html;markNav();
+};
+const route=()=>{cur=location.hash.slice(1)||'featured';if(q){q='';$('q').value=''}render();closeNav();window.scrollTo(0,0)};
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')==='#'+(location.hash.slice(1)||'featured'))route()});
+
+$('q').addEventListener('input',e=>{q=e.target.value.trim();render()});
+$('favTop').onclick=()=>{if(location.hash==='#fav')route();else location.hash='fav'};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-fav]');if(!b)return;
+ const id=b.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set('sprout-favs',favs);
+ if(cur==='fav'&&!q){render()}else{const on=favs.includes(id);const t=items.find(i=>i.id===id).t;document.querySelectorAll(`[data-fav="${id}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',(on?'取消收藏':'加入收藏')+'：'+t)})}
+ buildNav();
+});
+
+/* 選單開關：桌機收合側欄、手機抽屜 */
+const mq=matchMedia('(max-width:900px)');
+const closeNav=()=>document.body.classList.remove('nav-open');
+$('menuBtn').onclick=()=>{if(mq.matches)document.body.classList.toggle('nav-open');else $('app').classList.toggle('hide-nav')};
+$('scrim').onclick=closeNav;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+
+buildNav();sideStat();
+cur=location.hash.slice(1)||'featured';render();
+loadStats();
+}
+</script>
+</body>
+</html>
