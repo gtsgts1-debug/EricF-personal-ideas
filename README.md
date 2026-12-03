@@ -1,2 +1,2 @@
-# Lesson-Planning-Skill-Tree
-國中小備課技能樹網頁
+# EricF-personal-ideas
+詮爸個人創作網頁
